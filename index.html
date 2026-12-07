@@ -49,7 +49,9 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-    html { -webkit-text-size-adjust: 100%; }
+    html { -webkit-text-size-adjust: 100%; overflow-x: hidden; }
+    html, body { max-width: 100%; }
+    .app { overflow-x: clip; }
     body {
       font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg); color: var(--ink); min-height: 100vh; overflow-x: hidden;
@@ -188,7 +190,7 @@
     /* APP / TOPBAR */
     .app { position: relative; z-index: 1; width: 100%; min-height: 100vh; }
     .wrap { width: 100%; max-width: 1280px; margin: 0 auto; padding: 0 16px; }
-    .topbar { position: sticky; top: 0; z-index: 40; padding-top: env(safe-area-inset-top); background: var(--glass); backdrop-filter: blur(22px) saturate(170%); -webkit-backdrop-filter: blur(22px) saturate(170%); border-bottom: 1px solid var(--line); transition: box-shadow 0.4s var(--ease); }
+    .topbar { position: sticky; top: 0; z-index: 40; width: 100%; padding-top: env(safe-area-inset-top); background: var(--glass); backdrop-filter: blur(22px) saturate(170%); -webkit-backdrop-filter: blur(22px) saturate(170%); border-bottom: 1px solid var(--line); transition: box-shadow 0.4s var(--ease); }
     .topbar.scrolled { box-shadow: 0 12px 40px rgba(0,0,0,0.25); }
     .topbar-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; height: 58px; }
     .brand { display: flex; align-items: center; gap: 8px; min-width: 0; }
@@ -315,7 +317,8 @@
     .badge-cart .ico { width: 11px; height: 11px; }
 
     /* GRID INVENTARIO */
-    .grid { display: grid; grid-template-columns: 1fr; gap: 12px; padding-top: 14px; }
+    .grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; padding-top: 14px; }
+    .grid > *, .sgrid > *, .money-grid > *, .vender-layout > * { min-width: 0; }
     .pcard { display: grid; grid-template-columns: 96px minmax(0, 1fr); grid-template-areas: "media body" "foot foot"; gap: 12px 14px; padding: 12px; border-radius: 24px; cursor: pointer; overflow: hidden; background: var(--card); border: 1px solid var(--line); transition: transform 0.6s var(--ease), border-color 0.4s, box-shadow 0.6s var(--ease); }
     .pcard:hover { transform: translateY(-4px); border-color: var(--line-2); box-shadow: var(--shadow); }
     .pcard > * { position: relative; z-index: 1; }
@@ -358,10 +361,10 @@
     .empty .ico { width: 28px; height: 28px; color: var(--faint); }
 
     /* VENTAS */
-    .panel { grid-column: 1 / -1; padding: 16px; border-radius: 24px; background: var(--card); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 14px; }
+    .panel { grid-column: 1 / -1; min-width: 0; padding: 16px; border-radius: 24px; background: var(--card); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 14px; }
     .panel-title { font-size: 10px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); }
     .seg { display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: var(--input); border: 1px solid var(--line); }
-    .seg button { flex: 1; height: 38px; border-radius: 999px; font-size: 11px; font-weight: 800; letter-spacing: 0.8px; text-transform: uppercase; color: var(--muted); transition: background 0.4s var(--ease), color 0.4s var(--ease); }
+    .seg button { flex: 1; min-width: 0; padding: 0 4px; height: 38px; border-radius: 999px; font-size: 11px; font-weight: 800; letter-spacing: 0.8px; text-transform: uppercase; color: var(--muted); transition: background 0.4s var(--ease), color 0.4s var(--ease); }
     .seg button.is-active { background: var(--inv); color: var(--inv-ink); }
     .metrics { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
     .metric { text-align: left; padding: 12px 14px; border-radius: 16px; background: var(--input); border: 1px solid var(--line); transition: border-color 0.3s, background 0.3s, transform 0.4s var(--spring); }
@@ -380,7 +383,8 @@
     .scard > * { position: relative; z-index: 1; }
     .scard-ic { width: 42px; height: 42px; border-radius: 14px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; background: var(--ok-soft); color: var(--ok); }
     .scard-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
-    .scard-title { display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 800; }
+    .scard-title { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 6px; font-size: 14px; font-weight: 800; min-width: 0; }
+    .scard-title span:first-child { max-width: 100%; }
     .scard-title span:first-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .pay-chip { flex-shrink: 0; font-size: 9px; font-weight: 800; letter-spacing: 0.8px; text-transform: uppercase; padding: 3px 7px; border-radius: 999px; border: 1px solid var(--line-2); color: var(--muted); }
     .scard-sub { font-size: 12px; font-weight: 700; }
@@ -392,7 +396,7 @@
     /* RESUMEN DE DINERO */
     .money { margin-top: 18px; padding: 16px; border-radius: 24px; background: var(--card); border: 1px solid var(--line); }
     .money-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
-    .help-btn { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; border-radius: 999px; background: var(--card-2); border: 1px solid var(--line); font-size: 11px; font-weight: 700; color: var(--muted); transition: color 0.3s, border-color 0.3s; }
+    .help-btn { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; flex-shrink: 0; height: 30px; padding: 0 12px; border-radius: 999px; background: var(--card-2); border: 1px solid var(--line); font-size: 11px; font-weight: 700; color: var(--muted); transition: color 0.3s, border-color 0.3s; }
     .help-btn:hover { color: var(--ink); border-color: var(--line-2); }
     .help-btn .ico { width: 14px; height: 14px; }
     .money-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
@@ -406,14 +410,14 @@
     .mbox.metric b { margin: 8px 0 4px; font-size: clamp(20px, 5.6vw, 28px); font-weight: 900; }
     .mbox.t-ok b, .mbox.t-ok small { color: var(--ok); }
     .mbox.t-info b { color: var(--info); }
-    .chart { display: flex; align-items: flex-end; gap: 4px; height: 120px; padding-top: 18px; }
+    .chart { display: flex; align-items: flex-end; gap: 4px; height: 140px; padding-top: 22px; overflow: hidden; }
     .bar { position: relative; flex: 1; min-width: 0; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 6px; }
     .bar i { display: block; width: 100%; max-width: 34px; min-height: 3px; border-radius: 8px 8px 4px 4px; background: var(--line-2); transform-origin: bottom; animation: barUp 0.9s var(--ease) both; animation-delay: calc(var(--k) * 35ms); }
     .bar.has i { background: var(--ink); }
     .bar.hoy i { background: var(--ok); }
     .bar small { font-size: 9px; font-weight: 700; color: var(--faint); white-space: nowrap; }
-    .bar em { position: absolute; top: -16px; font-style: normal; font-size: 9px; font-weight: 800; color: var(--muted); white-space: nowrap; opacity: 0; transition: opacity 0.2s; }
-    .bar:hover em { opacity: 1; }
+    .bar em { font-style: normal; font-size: 9px; font-weight: 800; color: var(--muted); white-space: nowrap; line-height: 1; }
+    .bar.hoy em { color: var(--ok); }
     @keyframes barUp { from { transform: scaleY(0); } to { transform: scaleY(1); } }
     .help-item { padding: 14px 0; border-bottom: 1px solid var(--line); }
     .help-item:last-child { border-bottom: 0; }
@@ -647,6 +651,22 @@
     .sheet .rule-grid input { height: 40px; margin-top: 4px; text-align: center; font-weight: 800; }
     .pin-input { letter-spacing: 12px; text-align: center; font-size: 24px !important; font-weight: 900; }
 
+    @media (max-width: 360px) {
+      .wrap { padding: 0 12px; }
+      .cats, .tabs-scroll { margin: 0 -12px; padding-left: 12px; padding-right: 12px; }
+      .money, .panel { padding: 12px; border-radius: 20px; }
+      .money-grid { gap: 6px; }
+      .mbox { padding: 12px; border-radius: 16px; }
+      .mbox b, .mbox.metric b { font-size: 20px; }
+      .seg button { font-size: 10px; letter-spacing: 0.3px; }
+      .hero-sub { font-size: 13px; }
+      .bnav button { font-size: 9.5px; }
+      .money-head .panel-title { font-size: 9px; letter-spacing: 1.4px; }
+      .help-btn { padding: 0 10px; font-size: 10px; }
+      .cartbar-go { padding: 0 12px; }
+      .sgrid { gap: 8px; }
+      .vsizes { grid-template-columns: repeat(auto-fill, minmax(46px, 1fr)); }
+    }
     @media (min-width: 420px) { .sync span { display: inline; } }
     @media (min-width: 640px) { .sgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
     @media (min-width: 768px) {
@@ -733,7 +753,7 @@
         <div class="login-error" id="loginError"></div>
         <button type="submit" class="btn btn-primary btn-block"><span>Entrar</span><i data-ic="arrow" data-cls="arrow"></i></button>
       </form>
-      <div class="version">neewshop OS • v22.0</div>
+      <div class="version">neewshop OS • v23.0</div>
     </div>
   </div>
 
@@ -888,7 +908,7 @@
             <button type="button" class="menu-row" data-act="bloquear"><span class="menu-ic"><i data-ic="lock"></i></span><span class="menu-txt"><strong>Bloquear</strong><span>Pide la contraseña otra vez</span></span><i data-ic="chev"></i></button>
           </div>
         </div>
-        <div class="version" style="text-align:center;margin-top:22px;">neewshop OS • v22.0</div>
+        <div class="version" style="text-align:center;margin-top:22px;">neewshop OS • v23.0</div>
       </section>
     </main>
   </div>
@@ -2280,6 +2300,12 @@
       observarReveal(list);
     }
 
+    function dineroCorto(v) {
+      v = num(v);
+      if (v >= 1e6) return "$" + (v / 1e6).toFixed(1).replace(".0", "") + "M";
+      if (v >= 1e3) return "$" + (v / 1e3).toFixed(v >= 1e4 ? 0 : 1).replace(".0", "") + "k";
+      return "$" + Math.round(v);
+    }
     function graficaVentasHTML() {
       const ahora = new Date();
       const hoy0 = new Date(ahora.getFullYear(), ahora.getMonth(), ahora.getDate()).getTime();
@@ -2302,7 +2328,7 @@
       const titulo = S.periodo === "ALL" ? "Ventas por mes" : "Ventas por día";
       const mostrarLbl = cubetas.length <= 14;
       return `<div><div class="panel-title">${titulo}</div><div class="chart">${cubetas.map((c, k) =>
-        `<div class="bar ${c.v > 0 ? "has" : ""} ${c.hoy ? "hoy" : ""}" style="--k:${k}" title="${esc(c.lbl)}: ${money(c.v)}"><em>${money(c.v)}</em><i style="height:${Math.max(2, (c.v / max) * 100)}%"></i>${mostrarLbl || k % 5 === 0 || c.hoy ? `<small>${esc(c.lbl)}</small>` : "<small>&nbsp;</small>"}</div>`).join("")}</div></div>`;
+        `<div class="bar ${c.v > 0 ? "has" : ""} ${c.hoy ? "hoy" : ""}" style="--k:${k}" title="${esc(c.lbl)}: ${money(c.v)}">${c.v > 0 && (cubetas.length <= 8 || c.v === max) ? `<em>${dineroCorto(c.v)}</em>` : ""}<i style="height:${Math.max(2, (c.v / max) * 78)}%"></i>${mostrarLbl || k % 5 === 0 || c.hoy ? `<small>${esc(c.lbl)}</small>` : "<small>&nbsp;</small>"}</div>`).join("")}</div></div>`;
     }
 
     const AYUDAS = {
