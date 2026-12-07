@@ -292,7 +292,7 @@
     .vcard-row { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; }
     .vcard-color { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 600; color: var(--muted); min-width: 0; }
     .vcard-color span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .vcard-color i { width: 10px; height: 10px; border-radius: 50%; border: 1px solid var(--line-2); flex-shrink: 0; }
+    .vcard-color i { width: 10px; height: 10px; border-radius: 50%; border: 1px solid var(--line-2); flex-shrink: 0; box-shadow: 0 0 0 2px var(--card), 0 0 0 3px var(--line-2); }
     .vcard-price { font-size: 18px; font-weight: 900; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; white-space: nowrap; }
     .vsizes { display: grid; grid-template-columns: repeat(auto-fill, minmax(52px, 1fr)); gap: 6px; margin-top: auto; padding-top: 4px; }
     .vsize { position: relative; height: 46px; border-radius: 13px; border: 1px solid var(--line-2); background: var(--input); display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.05; transition: transform 0.35s var(--spring), background 0.3s, border-color 0.3s; }
@@ -327,7 +327,7 @@
     .pcard-name { font-size: 16px; font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; }
     .pcard-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
     .color-chip { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--muted); }
-    .color-chip i { width: 11px; height: 11px; border-radius: 50%; border: 1px solid var(--line-2); flex-shrink: 0; }
+    .color-chip i { width: 11px; height: 11px; border-radius: 50%; border: 1px solid var(--line-2); flex-shrink: 0; box-shadow: 0 0 0 2px var(--card), 0 0 0 3px var(--line-2); }
     .stock-total { font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 999px; background: var(--card-2); border: 1px solid var(--line); }
     .prices { display: flex; gap: 6px; flex-wrap: wrap; }
     .price { padding: 5px 9px; border-radius: 12px; background: var(--input); border: 1px solid var(--line); }
@@ -417,8 +417,10 @@
     @keyframes barUp { from { transform: scaleY(0); } to { transform: scaleY(1); } }
     .help-item { padding: 14px 0; border-bottom: 1px solid var(--line); }
     .help-item:last-child { border-bottom: 0; }
-    .help-item strong { display: block; font-size: 15px; font-weight: 800; margin-bottom: 4px; }
+    .help-item > strong { display: block; font-size: 15px; font-weight: 800; margin-bottom: 4px; }
     .help-item p { font-size: 13px; color: var(--muted); line-height: 1.5; }
+    .help-item p strong { color: var(--ink); }
+    .sheet .search input { padding: 0 44px !important; border-radius: 999px !important; }
     .help-item code { font-family: inherit; font-weight: 800; color: var(--ink); background: var(--card-2); padding: 2px 6px; border-radius: 6px; }
 
     /* CARRITO LATERAL (COMPUTADORA) */
@@ -612,8 +614,11 @@
     .theme-opt:active { transform: scale(0.98); }
     .theme-opt.is-active { border-color: var(--ink); background: var(--card-2); }
     .theme-opt-left { display: flex; align-items: center; gap: 12px; }
-    .theme-opt strong { display: block; font-size: 14px; font-weight: 800; }
-    .theme-opt span { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .theme-opt-left { min-width: 0; }
+    .theme-opt-txt { display: flex; flex-direction: column; min-width: 0; text-align: left; }
+    .theme-opt-txt strong { font-size: 15px; font-weight: 800; }
+    .theme-opt-txt small { font-size: 12px; color: var(--muted); margin-top: 2px; font-weight: 500; }
+    .theme-opt .menu-ic { flex-shrink: 0; }
     .theme-check { width: 24px; height: 24px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; border: 1.5px solid var(--line-2); transition: all 0.35s var(--ease); }
     .theme-check .ico { width: 13px; height: 13px; stroke-width: 3; transform: scale(0); transition: transform 0.4s var(--spring); }
     .theme-opt.is-active .theme-check { background: var(--inv); border-color: var(--inv); color: var(--inv-ink); }
@@ -728,7 +733,7 @@
         <div class="login-error" id="loginError"></div>
         <button type="submit" class="btn btn-primary btn-block"><span>Entrar</span><i data-ic="arrow" data-cls="arrow"></i></button>
       </form>
-      <div class="version">neewshop OS • v21.0</div>
+      <div class="version">neewshop OS • v22.0</div>
     </div>
   </div>
 
@@ -883,7 +888,7 @@
             <button type="button" class="menu-row" data-act="bloquear"><span class="menu-ic"><i data-ic="lock"></i></span><span class="menu-txt"><strong>Bloquear</strong><span>Pide la contraseña otra vez</span></span><i data-ic="chev"></i></button>
           </div>
         </div>
-        <div class="version" style="text-align:center;margin-top:22px;">neewshop OS • v21.0</div>
+        <div class="version" style="text-align:center;margin-top:22px;">neewshop OS • v22.0</div>
       </section>
     </main>
   </div>
@@ -1076,9 +1081,9 @@
         <button type="button" class="icon-btn round" data-close aria-label="Cerrar"><i data-ic="x"></i></button>
       </div>
       <div>
-        <button type="button" class="theme-opt" id="optThemeDark" data-act="tema" data-modo="dark"><span class="theme-opt-left"><span class="menu-ic"><i data-ic="moon"></i></span><span><strong>Oscuro</strong><span>Negro profundo, como la tienda</span></span></span><span class="theme-check"><i data-ic="check"></i></span></button>
-        <button type="button" class="theme-opt" id="optThemeLight" data-act="tema" data-modo="light"><span class="theme-opt-left"><span class="menu-ic"><i data-ic="sun"></i></span><span><strong>Claro</strong><span>Fondo blanco, para mucha luz</span></span></span><span class="theme-check"><i data-ic="check"></i></span></button>
-        <button type="button" class="theme-opt" id="optThemeAuto" data-act="tema" data-modo="auto"><span class="theme-opt-left"><span class="menu-ic"><i data-ic="theme"></i></span><span><strong>Del sistema</strong><span>Cambia según tu celular</span></span></span><span class="theme-check"><i data-ic="check"></i></span></button>
+        <button type="button" class="theme-opt" id="optThemeDark" data-act="tema" data-modo="dark"><span class="theme-opt-left"><span class="menu-ic"><i data-ic="moon"></i></span><span class="theme-opt-txt"><strong>Oscuro</strong><small>Negro profundo, como la tienda</small></span></span><span class="theme-check"><i data-ic="check"></i></span></button>
+        <button type="button" class="theme-opt" id="optThemeLight" data-act="tema" data-modo="light"><span class="theme-opt-left"><span class="menu-ic"><i data-ic="sun"></i></span><span class="theme-opt-txt"><strong>Claro</strong><small>Fondo blanco, para mucha luz</small></span></span><span class="theme-check"><i data-ic="check"></i></span></button>
+        <button type="button" class="theme-opt" id="optThemeAuto" data-act="tema" data-modo="auto"><span class="theme-opt-left"><span class="menu-ic"><i data-ic="theme"></i></span><span class="theme-opt-txt"><strong>Del sistema</strong><small>Cambia según tu celular</small></span></span><span class="theme-check"><i data-ic="check"></i></span></button>
       </div>
     </div>
   </div>
@@ -1982,7 +1987,7 @@
       $("delCatSelect").innerHTML = opts;
       ["pdfCatSelect", "labelsCatSelect"].forEach((id) => {
         const sel = $(id), prev = sel.value;
-        sel.innerHTML = `<option value="Todos">Todas con stock</option>` + categories.map((c) => `<option value="${esc(c.name)}">${esc(c.name)}</option>`).join("");
+        sel.innerHTML = `<option value="Todos">Todas</option>` + categories.map((c) => `<option value="${esc(c.name)}">${esc(c.name)}</option>`).join("");
         sel.value = prev && (prev === "Todos" || categories.some((c) => c.name === prev)) ? prev : "Todos";
       });
       const nombres = [...new Set(products.map((p) => (p.name || "").trim()).filter(Boolean))];
@@ -3139,7 +3144,7 @@
       $("detailContent").innerHTML = `
         ${g.image ? `<img src="${esc(g.image)}" class="detail-photo" alt="${esc(g.name)}" />` : ""}
         <div class="dgrid">
-          <div class="dbox"><small>Color</small><b style="display:flex;align-items:center;gap:8px;font-size:15px"><i style="width:12px;height:12px;border-radius:50%;background:${obtenerColorCSS(g.color)};border:1px solid var(--line-2)"></i>${esc(g.color)}</b></div>
+          <div class="dbox"><small>Color</small><b style="display:flex;align-items:center;gap:8px;font-size:15px"><i style="width:12px;height:12px;border-radius:50%;background:${obtenerColorCSS(g.color)};box-shadow:0 0 0 2px var(--input),0 0 0 3px var(--line-2)"></i>${esc(g.color)}</b></div>
           <div class="dbox"><small>Stock total</small><b>${g.total} pzas</b><em>${vend} vendidas en 30 días</em></div>
           <div class="dbox span2"><small>Por talla</small><div class="dsizes">${tallas}</div></div>
           <div class="dbox" data-owner><small>Costo</small><b>${money(costo)}</b><em>Inversión ${money(costo * g.total)}</em></div>
