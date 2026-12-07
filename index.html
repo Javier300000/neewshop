@@ -389,6 +389,50 @@
     .scard-profit b { display: block; font-size: 16px; font-weight: 900; color: var(--ok); font-variant-numeric: tabular-nums; }
     .scard-profit span { font-size: 9px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--faint); font-weight: 600; }
 
+    /* RESUMEN DE DINERO */
+    .money { margin-top: 18px; padding: 16px; border-radius: 24px; background: var(--card); border: 1px solid var(--line); }
+    .money-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+    .help-btn { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; border-radius: 999px; background: var(--card-2); border: 1px solid var(--line); font-size: 11px; font-weight: 700; color: var(--muted); transition: color 0.3s, border-color 0.3s; }
+    .help-btn:hover { color: var(--ink); border-color: var(--line-2); }
+    .help-btn .ico { width: 14px; height: 14px; }
+    .money-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .mbox { padding: 14px; border-radius: 18px; background: var(--input); border: 1px solid var(--line); min-width: 0; }
+    .mbox small { display: block; font-size: 10px; font-weight: 600; letter-spacing: 1.4px; text-transform: uppercase; color: var(--muted); }
+    .mbox b { display: block; margin: 8px 0 4px; font-size: clamp(20px, 5.6vw, 28px); font-weight: 900; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .mbox span { display: block; font-size: 11px; line-height: 1.35; color: var(--faint); font-weight: 500; }
+    .mbox.t-ok { background: var(--ok-soft); border-color: transparent; }
+    .mbox.metric span { font-size: 11px; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--faint); }
+    .mbox.metric small { font-size: 10px; letter-spacing: 1.4px; }
+    .mbox.metric b { margin: 8px 0 4px; font-size: clamp(20px, 5.6vw, 28px); font-weight: 900; }
+    .mbox.t-ok b, .mbox.t-ok small { color: var(--ok); }
+    .mbox.t-info b { color: var(--info); }
+    .chart { display: flex; align-items: flex-end; gap: 4px; height: 120px; padding-top: 18px; }
+    .bar { position: relative; flex: 1; min-width: 0; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 6px; }
+    .bar i { display: block; width: 100%; max-width: 34px; min-height: 3px; border-radius: 8px 8px 4px 4px; background: var(--line-2); transform-origin: bottom; animation: barUp 0.9s var(--ease) both; animation-delay: calc(var(--k) * 35ms); }
+    .bar.has i { background: var(--ink); }
+    .bar.hoy i { background: var(--ok); }
+    .bar small { font-size: 9px; font-weight: 700; color: var(--faint); white-space: nowrap; }
+    .bar em { position: absolute; top: -16px; font-style: normal; font-size: 9px; font-weight: 800; color: var(--muted); white-space: nowrap; opacity: 0; transition: opacity 0.2s; }
+    .bar:hover em { opacity: 1; }
+    @keyframes barUp { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+    .help-item { padding: 14px 0; border-bottom: 1px solid var(--line); }
+    .help-item:last-child { border-bottom: 0; }
+    .help-item strong { display: block; font-size: 15px; font-weight: 800; margin-bottom: 4px; }
+    .help-item p { font-size: 13px; color: var(--muted); line-height: 1.5; }
+    .help-item code { font-family: inherit; font-weight: 800; color: var(--ink); background: var(--card-2); padding: 2px 6px; border-radius: 6px; }
+
+    /* CARRITO LATERAL (COMPUTADORA) */
+    .vender-layout { display: block; }
+    .cart-side { display: none; }
+    .cs-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+    .cs-head strong { font-size: 18px; font-weight: 900; letter-spacing: -0.03em; }
+    .cs-list { display: flex; flex-direction: column; gap: 8px; max-height: calc(100vh - 340px); overflow-y: auto; margin-bottom: 12px; }
+    .cs-empty { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; padding: 40px 12px; color: var(--faint); font-size: 13px; border: 1px dashed var(--line-2); border-radius: 18px; }
+    .cs-empty .ico { width: 26px; height: 26px; }
+    .cs-total { display: flex; align-items: baseline; justify-content: space-between; padding: 14px 4px; border-top: 1px solid var(--line); margin-bottom: 10px; }
+    .cs-total span { font-size: 12px; font-weight: 700; color: var(--muted); }
+    .cs-total b { font-size: 28px; font-weight: 900; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+
     /* MÁS */
     .menu-group { margin-top: 22px; }
     .menu-title { font-size: 10px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--faint); margin: 0 4px 10px; }
@@ -620,8 +664,28 @@
       .pcard { grid-template-columns: 116px minmax(0, 1fr); }
       .st-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
-    @media (min-width: 1024px) { .sgrid { grid-template-columns: repeat(4, minmax(0, 1fr)); } .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-    @media (min-width: 1280px) { .sgrid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+    @media (min-width: 1024px) {
+      .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .money-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .money-grid.g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .app { padding-left: 248px; }
+      .wrap { max-width: 1320px; }
+      .brand .logo { display: none; }
+      .bnav { left: 16px; top: 16px; bottom: 16px; width: 216px; max-width: none; height: auto; transform: none; display: flex; flex-direction: column; gap: 4px; padding: 84px 10px 10px; border-radius: 28px; animation: none; }
+      .bnav::before { content: "neewshop"; position: absolute; top: 28px; left: 24px; font-size: 20px; font-weight: 900; letter-spacing: -0.045em; }
+      .bnav button { flex-direction: row; justify-content: flex-start; gap: 12px; height: 50px; padding: 0 16px; font-size: 14px; }
+      .bnav button .ico { width: 20px; height: 20px; }
+      .bnav-ind { left: 10px; top: 0; bottom: auto; width: calc(100% - 20px) !important; height: 50px; border-radius: 16px; }
+      .bnav button.is-active .ico { transform: none; }
+      .cartbar { left: calc(50% + 124px); width: min(520px, calc(100% - 300px)); bottom: 20px; }
+      body.v-vender .cartbar { display: none !important; }
+      .vender-layout { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 24px; align-items: start; }
+      .sgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .cart-side { display: block; position: sticky; top: 84px; margin-top: 14px; padding: 16px; border-radius: 26px; background: var(--card); border: 1px solid var(--line); }
+      .view { padding-bottom: 60px; }
+      .hero-title { font-size: clamp(56px, 7vw, 110px); }
+    }
+    @media (min-width: 1440px) { .sgrid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
       .reveal { opacity: 1; transform: none; filter: none; }
@@ -664,7 +728,7 @@
         <div class="login-error" id="loginError"></div>
         <button type="submit" class="btn btn-primary btn-block"><span>Entrar</span><i data-ic="arrow" data-cls="arrow"></i></button>
       </form>
-      <div class="version">neewshop OS • v20.0</div>
+      <div class="version">neewshop OS • v21.0</div>
     </div>
   </div>
 
@@ -711,8 +775,13 @@
           </div>
           <nav class="cats" id="catsVender"></nav>
         </div>
-        <div class="sgrid" id="listVender"></div>
-        <div class="more-wrap" id="moreVender"></div>
+        <div class="vender-layout">
+          <div>
+            <div class="sgrid" id="listVender"></div>
+            <div class="more-wrap" id="moreVender"></div>
+          </div>
+          <aside class="cart-side" id="cartSide"></aside>
+        </div>
       </section>
 
       <!-- ============ INVENTARIO ============ -->
@@ -726,12 +795,14 @@
             <button type="button" class="btn btn-ghost" data-act="llego"><i data-ic="truck"></i>Llegó mercancía</button>
           </div>
         </div>
-        <section class="kpis">
-          <button type="button" class="kpi spot" id="cardOk" data-act="filtroInv" data-f="EN_STOCK"><span class="kpi-lbl"><i></i>En stock</span><span class="kpi-val" id="kpiOk">0</span><span class="kpi-hint">16 piezas o más</span></button>
-          <button type="button" class="kpi spot t-warn" id="cardLow" data-act="filtroInv" data-f="BAJO_STOCK"><span class="kpi-lbl"><i></i>Bajo stock</span><span class="kpi-val" id="kpiLow">0</span><span class="kpi-hint">De 1 a 15 piezas</span></button>
-          <button type="button" class="kpi spot t-bad" id="cardOut" data-act="filtroInv" data-f="SIN_STOCK"><span class="kpi-lbl"><i></i>Sin stock</span><span class="kpi-val" id="kpiOut">0</span><span class="kpi-hint">0 piezas</span></button>
-          <div class="kpi spot t-info" data-owner><span class="kpi-lbl"><i></i>Inversión</span><span class="kpi-val" id="kpiCostTotal">$0</span><span class="kpi-hint">Costo de lo que hay</span></div>
-          <button type="button" class="kpi spot t-ok glow" data-owner data-act="ir" data-view="ventas"><span class="kpi-lbl"><i></i>Ganancia ventas</span><span class="kpi-val" id="kpiSalesProfit">$0</span><span class="kpi-hint">Toca para ver ventas</span></button>
+        <section class="money" data-owner>
+          <div class="money-head"><span class="panel-title">Tu mercancía ahorita</span><button type="button" class="help-btn" data-act="ayuda" data-k="inv"><i data-ic="help"></i>¿Qué significa?</button></div>
+          <div class="money-grid">
+            <div class="mbox"><small>Te costó</small><b id="kpiCostTotal">$0</b><span>Lo que pagaste por las piezas que tienes hoy</span></div>
+            <div class="mbox t-info"><small>Vale a mayoreo</small><b id="kpiValMay">$0</b><span>Si vendes todo a precio de mayoreo</span></div>
+            <div class="mbox"><small>Vale a menudeo</small><b id="kpiValMen">$0</b><span>Si vendes todo a precio de menudeo</span></div>
+            <div class="mbox t-ok"><small>Ganarías</small><b id="kpiGanEsp">$0</b><span>Vale a mayoreo − te costó</span></div>
+          </div>
         </section>
         <div class="stack-gap">
           <div class="search">
@@ -812,7 +883,7 @@
             <button type="button" class="menu-row" data-act="bloquear"><span class="menu-ic"><i data-ic="lock"></i></span><span class="menu-txt"><strong>Bloquear</strong><span>Pide la contraseña otra vez</span></span><i data-ic="chev"></i></button>
           </div>
         </div>
-        <div class="version" style="text-align:center;margin-top:22px;">neewshop OS • v20.0</div>
+        <div class="version" style="text-align:center;margin-top:22px;">neewshop OS • v21.0</div>
       </section>
     </main>
   </div>
@@ -1138,6 +1209,18 @@
         <button type="button" class="icon-btn round" data-close aria-label="Cerrar"><i data-ic="x"></i></button>
       </div>
       <div id="empBody"></div>
+    </div>
+  </div>
+
+  <div class="sheet-overlay" id="helpModal">
+    <div class="sheet">
+      <div class="sheet-grab"></div>
+      <div class="sheet-head">
+        <div><span class="label"><i>✦</i> Ayuda</span><h3 class="sheet-title" id="helpTitle">¿Qué significa?</h3></div>
+        <button type="button" class="icon-btn round" data-close aria-label="Cerrar"><i data-ic="x"></i></button>
+      </div>
+      <div id="helpBody"></div>
+      <button type="button" class="btn btn-primary btn-block" data-close style="margin-top:12px;">Entendido</button>
     </div>
   </div>
 
@@ -1557,6 +1640,7 @@
       renderTodo();
       if (dbRef) {
         setSync("saving");
+        guardadosPendientes++;
         let motivo = null;
         dbRef.transaction((actual) => {
           motivo = null;
@@ -1565,6 +1649,11 @@
           if (res && res.ok === false) { motivo = res.msg || "El cambio no se pudo aplicar"; return; }
           return serializar(st);
         }, (err, committed) => {
+          guardadosPendientes = Math.max(0, guardadosPendientes - 1);
+          if (!guardadosPendientes && snapshotEnEspera !== undefined) {
+            const d = snapshotEnEspera; snapshotEnEspera = undefined;
+            if (d !== null) { aplicarEstadoLocal(normalizarDatos(d, estadoLocal())); guardarCacheLocal(); renderTodo(); }
+          }
           if (err) {
             console.error(err);
             setSync("error");
@@ -1604,8 +1693,11 @@
         dbRef.on("value", onDatosRemotos, (err) => { console.error(err); setSync("error"); mostrarToast("No se pudo leer la base de datos", "err"); });
       } catch (err) { console.error(err); setSync("error"); }
     }
+    let guardadosPendientes = 0;
+    let snapshotEnEspera;
     async function onDatosRemotos(snapshot) {
       const data = snapshot.val();
+      if (data !== null && guardadosPendientes > 0) { snapshotEnEspera = data; return; }
       if (data !== null) {
         aplicarEstadoLocal(normalizarDatos(data, estadoLocal()));
         guardarCacheLocal();
@@ -1793,7 +1885,7 @@
     }, { passive: true });
 
     function volarAlCarrito(desdeEl, img) {
-      const destino = $("cartBar");
+      const destino = window.innerWidth >= 1024 && S.view === "vender" ? $("cartSide") : $("cartBar");
       if (!desdeEl || reduceMotion || !destino.animate) return;
       const a = desdeEl.getBoundingClientRect();
       const b = destino.getBoundingClientRect();
@@ -1857,6 +1949,7 @@
         } else sec.classList.remove("is-active");
       });
       document.querySelectorAll("#bnav button").forEach((b) => b.classList.toggle("is-active", b.dataset.view === vista));
+      VISTAS.forEach((v) => document.body.classList.toggle("v-" + v, v === vista));
       moverIndicadores();
       if (cambio || inicial) { window.scrollTo(0, 0); elementosVistos.clear(); }
       renderActual();
@@ -1865,12 +1958,15 @@
     function moverIndicadores() {
       const act = document.querySelector("#bnav button.is-active");
       const ind = $("bnavInd");
-      if (act) { ind.style.width = act.offsetWidth + "px"; ind.style.transform = `translateX(${act.offsetLeft}px)`; }
+      if (act) {
+        if (window.innerWidth >= 1024) { ind.style.width = ""; ind.style.transform = `translateY(${act.offsetTop}px)`; }
+        else { ind.style.width = act.offsetWidth + "px"; ind.style.transform = `translateX(${act.offsetLeft}px)`; }
+      }
       const tab = document.querySelector("#invTabs .tab.is-active");
       const tind = $("invTabsInd");
       if (tab && tab.offsetWidth) { tind.style.width = tab.offsetWidth + "px"; tind.style.transform = `translateX(${tab.offsetLeft - 4}px)`; tind.dataset.tone = tab.dataset.tone; }
     }
-    window.addEventListener("resize", moverIndicadores);
+    window.addEventListener("resize", debounce(() => { moverIndicadores(); renderCartSide(); }, 120));
 
     /* =========================================================
        RENDER GENERAL
@@ -2033,23 +2129,22 @@
       const q = $("qInv").value;
       const talla = $("sizeFilterSelect").value || "ALL";
       const orden = $("sortSelect").value || "recent";
-      const countOk = products.filter((p) => num(p.stock) >= 16).length;
       const countLow = products.filter((p) => num(p.stock) >= 1 && num(p.stock) <= 15).length;
       const countOut = products.filter((p) => num(p.stock) === 0).length;
       const unidades = products.reduce((a, p) => a + num(p.stock), 0);
       const inversion = products.reduce((a, p) => a + num(p.cost) * num(p.stock), 0);
-      const ganancia = salesHistory.reduce((a, s) => a + num(s.profit), 0);
       const modelos = new Set(products.map(keyDe)).size;
-      animarValor("kpiOk", countOk); animarValor("kpiLow", countLow); animarValor("kpiOut", countOut);
-      animarValor("kpiCostTotal", inversion, true); animarValor("kpiSalesProfit", ganancia, true);
+      const valMay = products.reduce((a, p) => a + (num(p.wholesale) || num(p.price)) * num(p.stock), 0);
+      const valMen = products.reduce((a, p) => a + (num(p.price) || num(p.wholesale)) * num(p.stock), 0);
+      animarValor("kpiCostTotal", inversion, true);
+      animarValor("kpiValMay", valMay, true);
+      animarValor("kpiValMen", valMen, true);
+      animarValor("kpiGanEsp", valMay - inversion, true);
 
       const base = products.filter((p) => (S.catInv === "Todos" || p.category === S.catInv) && coincideBusqueda(p, q) && (talla === "ALL" || low(p.size) === low(talla)));
       const resurtir = calcularResurtir(products);
       $("tcAll").textContent = modelos; $("tcRes").textContent = resurtir.length; $("tcLow").textContent = countLow; $("tcOut").textContent = countOut;
       document.querySelectorAll("#invTabs .tab").forEach((t) => t.classList.toggle("is-active", t.dataset.f === S.filtroInv));
-      $("cardOk").classList.toggle("is-active", S.filtroInv === "EN_STOCK");
-      $("cardLow").classList.toggle("is-active", S.filtroInv === "BAJO_STOCK");
-      $("cardOut").classList.toggle("is-active", S.filtroInv === "SIN_STOCK");
       moverIndicadores();
 
       animarTitulo("htInv", S.catInv === "Todos" ? "INVENTARIO" : S.catInv.toUpperCase());
@@ -2098,7 +2193,7 @@
       if (S.periodo === "ALL") return lista;
       const ahora = new Date();
       const inicioHoy = new Date(ahora.getFullYear(), ahora.getMonth(), ahora.getDate()).getTime();
-      const desde = S.periodo === "TODAY" ? inicioHoy : inicioHoy - 6 * 86400000;
+      const desde = S.periodo === "TODAY" ? inicioHoy : S.periodo === "WEEK" ? inicioHoy - 6 * 86400000 : new Date(ahora.getFullYear(), ahora.getMonth(), 1).getTime();
       return lista.filter((s) => (s.timestamp || s.id || 0) >= desde);
     }
     function calcularTopHTML(ventas) {
@@ -2130,25 +2225,32 @@
       const cobrado = ventas.reduce((a, s) => a + num(s.totalSold), 0);
       const ganancia = ventas.reduce((a, s) => a + num(s.profit), 0);
       const piezas = ventas.reduce((a, s) => a + num(s.qty), 0);
-      const nombrePeriodo = { TODAY: "hoy", WEEK: "en 7 días", ALL: "en total" }[S.periodo];
+      const nombrePeriodo = { TODAY: "hoy", WEEK: "en 7 días", MONTH: "este mes", ALL: "en total" }[S.periodo];
+      const ticketProm = ventas.length ? cobrado / ventas.length : 0;
 
       animarTitulo("htVentas", "VENTAS");
       $("hcVentas").textContent = ventas.length;
-      $("hsVentas").innerHTML = `Cobrado ${nombrePeriodo}: <b>${money(cobrado)}</b> · <b>${piezas}</b> piezas` + (esEmpleado() ? "" : ` · ganancia <b>+${money(ganancia)}</b>`);
+      $("hsVentas").innerHTML = `Vendiste <b>${money(cobrado)}</b> ${nombrePeriodo} en <b>${ventas.length}</b> venta${ventas.length === 1 ? "" : "s"} (${piezas} piezas).` + (esEmpleado() ? "" : ` Ganaste <b>${money(ganancia)}</b> sobre el costo.`);
 
       const resumen = `
         <div class="panel ${marcarNuevo("panel-ventas")}">
           <div class="seg">
             <button type="button" class="${S.periodo === "TODAY" ? "is-active" : ""}" data-act="periodo" data-p="TODAY">Hoy</button>
             <button type="button" class="${S.periodo === "WEEK" ? "is-active" : ""}" data-act="periodo" data-p="WEEK">7 días</button>
+            <button type="button" class="${S.periodo === "MONTH" ? "is-active" : ""}" data-act="periodo" data-p="MONTH">Mes</button>
             <button type="button" class="${S.periodo === "ALL" ? "is-active" : ""}" data-act="periodo" data-p="ALL">Todo</button>
           </div>
-          <div class="metrics">
-            <button type="button" class="metric ${S.metodo === "Efectivo" ? "is-active" : ""}" data-act="metodo" data-m="Efectivo"><span>Efectivo en caja</span><b>${money(efectivo)}</b></button>
-            <button type="button" class="metric ${S.metodo === "Transferencia" ? "is-active" : ""}" data-act="metodo" data-m="Transferencia"><span>Transferencias</span><b style="color:var(--info)">${money(transf)}</b></button>
-            <button type="button" class="metric" data-act="metodo" data-m="ALL"><span>Total · ${piezas} pzas</span><b>${money(cobrado)}</b></button>
-            <div class="metric" data-owner><span>Ganancia neta</span><b style="color:var(--ok)">+${money(ganancia)}</b></div>
+          <div class="money-grid g3">
+            <div class="mbox"><small>Vendiste</small><b>${money(cobrado)}</b><span>Lo que cobraste ${nombrePeriodo}</span></div>
+            <div class="mbox t-ok" data-owner><small>Ganaste</small><b>${money(ganancia)}</b><span>Precio de venta − lo que te costó</span></div>
+            <button type="button" class="mbox metric ${S.metodo === "Efectivo" ? "is-active" : ""}" data-act="metodo" data-m="Efectivo" style="text-align:left"><small>Efectivo</small><b>${money(efectivo)}</b><span>Debe estar en la caja · toca para filtrar</span></button>
+            <button type="button" class="mbox metric ${S.metodo === "Transferencia" ? "is-active" : ""}" data-act="metodo" data-m="Transferencia" style="text-align:left"><small>Transferencias</small><b style="color:var(--info)">${money(transf)}</b><span>Revisa que llegaron · toca para filtrar</span></button>
+            <div class="mbox"><small>Ticket promedio</small><b>${money(ticketProm)}</b><span>Lo que gasta un cliente en promedio</span></div>
+            <div class="mbox"><small>Piezas</small><b>${piezas.toLocaleString("es-MX")}</b><span>Prendas que salieron</span></div>
           </div>
+          ${S.metodo !== "ALL" ? `<button type="button" class="help-btn" data-act="metodo" data-m="ALL" style="align-self:flex-start">${ic("x")}Quitar filtro: ${esc(S.metodo)}</button>` : ""}
+          ${graficaVentasHTML()}
+          <button type="button" class="help-btn" data-act="ayuda" data-k="ventas" style="align-self:flex-start">${ic("help")}¿Qué significa cada número?</button>
         </div>
         ${calcularTopHTML(ventas)}`;
       const list = $("listVentas");
@@ -2167,10 +2269,60 @@
             <div class="scard-sub">${money(s.totalSold)} · ${num(s.qty)} pzas</div>
             <div class="scard-date">${esc(s.date)}</div>
           </div>
-          <div class="scard-profit" data-owner><b>+${money(s.profit)}</b><span>Ganancia</span></div>
+          <div class="scard-profit" data-owner><b>+${money(s.profit)}</b><span>Ganaste</span></div>
         </article>`).join("");
       pintarMas("moreVentas", ventas.length - vis.length, "ventas");
       observarReveal(list);
+    }
+
+    function graficaVentasHTML() {
+      const ahora = new Date();
+      const hoy0 = new Date(ahora.getFullYear(), ahora.getMonth(), ahora.getDate()).getTime();
+      let cubetas = [];
+      if (S.periodo === "ALL") {
+        for (let i = 11; i >= 0; i--) {
+          const d = new Date(ahora.getFullYear(), ahora.getMonth() - i, 1);
+          cubetas.push({ ini: d.getTime(), fin: new Date(d.getFullYear(), d.getMonth() + 1, 1).getTime(), lbl: d.toLocaleDateString("es-MX", { month: "short" }).replace(".", ""), hoy: i === 0 });
+        }
+      } else {
+        const dias = S.periodo === "MONTH" ? ahora.getDate() : 7;
+        for (let i = dias - 1; i >= 0; i--) {
+          const ini = hoy0 - i * 86400000;
+          const d = new Date(ini);
+          cubetas.push({ ini, fin: ini + 86400000, lbl: S.periodo === "MONTH" ? String(d.getDate()) : d.toLocaleDateString("es-MX", { weekday: "short" }).replace(".", "").slice(0, 3), hoy: i === 0 });
+        }
+      }
+      cubetas.forEach((c) => { c.v = salesHistory.filter((s) => { const t = s.timestamp || s.id || 0; return t >= c.ini && t < c.fin; }).reduce((a, s) => a + num(s.totalSold), 0); });
+      const max = Math.max(1, ...cubetas.map((c) => c.v));
+      const titulo = S.periodo === "ALL" ? "Ventas por mes" : "Ventas por día";
+      const mostrarLbl = cubetas.length <= 14;
+      return `<div><div class="panel-title">${titulo}</div><div class="chart">${cubetas.map((c, k) =>
+        `<div class="bar ${c.v > 0 ? "has" : ""} ${c.hoy ? "hoy" : ""}" style="--k:${k}" title="${esc(c.lbl)}: ${money(c.v)}"><em>${money(c.v)}</em><i style="height:${Math.max(2, (c.v / max) * 100)}%"></i>${mostrarLbl || k % 5 === 0 || c.hoy ? `<small>${esc(c.lbl)}</small>` : "<small>&nbsp;</small>"}</div>`).join("")}</div></div>`;
+    }
+
+    const AYUDAS = {
+      inv: { t: "Tu mercancía", items: [
+        ["Te costó", "Suma de <code>costo × piezas</code> de todo lo que tienes ahorita. Es el dinero que tienes metido en mercancía. Baja cuando vendes y sube cuando registras mercancía nueva."],
+        ["Vale a mayoreo", "Lo que cobrarías si vendieras <strong>todas</strong> las piezas a precio de mayoreo. Si un producto no tiene precio de mayoreo, se usa el de menudeo."],
+        ["Vale a menudeo", "Lo mismo, pero vendiendo todo a precio de menudeo (el más alto)."],
+        ["Ganarías", "<code>Vale a mayoreo − Te costó</code>. Es la ganancia que te queda si vendes todo lo que hay a mayoreo. A menudeo ganarías más."],
+        ["Ojo", "Estos números solo son tan buenos como los costos que capturaste. Si un producto tiene costo $0, se cuenta como si no te hubiera costado nada."]
+      ] },
+      ventas: { t: "Tus ventas", items: [
+        ["Vendiste", "Todo lo que cobraste en el periodo que elegiste (Hoy, 7 días, Mes o Todo), ya con descuentos."],
+        ["Ganaste", "Por cada pieza vendida: <code>precio al que la vendiste − lo que te costó</code>, menos los descuentos. No le resta gastos como renta, envíos o sueldos, así que lo que te queda libre es un poco menos."],
+        ["Efectivo y Transferencias", "Separan cómo te pagaron. Al cerrar el día, el efectivo debe coincidir con lo que hay en la caja. Tócalos para ver solo esas ventas."],
+        ["Ticket promedio", "<code>Vendiste ÷ número de ventas</code>. Te dice cuánto gasta en promedio cada cliente."],
+        ["Antes", "La versión anterior mostraba la ganancia de <strong>todas</strong> las ventas de la historia junto a la inversión de hoy. Por eso no se entendía: eran dos cosas de tiempos distintos. Ahora cada número dice de qué periodo es."]
+      ] }
+    };
+    function abrirAyuda(k) {
+      const a = AYUDAS[k];
+      if (!a) return;
+      vibrar(20);
+      $("helpTitle").textContent = a.t;
+      $("helpBody").innerHTML = a.items.map(([t, d]) => `<div class="help-item"><strong>${t}</strong><p>${d}</p></div>`).join("");
+      openSheet("helpModal");
     }
 
     function renderMas() {
@@ -2227,6 +2379,7 @@
       $("cartTotalSum").textContent = money(total);
       const mostrar = piezas > 0 && claveSesion && (S.view === "vender" || S.view === "inventario");
       $("cartBar").classList.toggle("show", !!mostrar);
+      renderCartSide();
     }
     function cambiarTarifa(t) {
       if (S.tarifa === t) return;
@@ -2304,6 +2457,36 @@
       seleccionarMetodoPago(S.pago || "Efectivo");
       recalcularTotalesCarrito();
     }
+    function htmlFilasCarrito() {
+      return cartItems.map((item, idx) => {
+        const prod = products.find((p) => mismoId(p.id, item.id));
+        const foto = prod ? (obtenerItemsDeGrupo(keyDe(prod)).find((i) => i.image) || {}).image : "";
+        return `<div class="cart-row" style="animation-delay:${Math.min(idx * 40, 240)}ms">
+            <div class="cart-thumb">${foto ? `<img src="${esc(foto)}" alt="" />` : ic("box")}</div>
+            <div class="cart-info">
+              <div class="cart-name">${esc(item.name)}</div>
+              <div class="cart-sub">${esc(item.size)} · ${esc(item.color)} · ${money(item.price)}</div>
+            </div>
+            <div class="stepper">
+              <button type="button" data-act="cartMenos" data-i="${idx}" aria-label="Menos">${ic("minus")}</button>
+              <span>${item.qty}</span>
+              <button type="button" data-act="cartMas" data-i="${idx}" aria-label="Más">${ic("plus")}</button>
+            </div>
+          </div>`;
+      }).join("");
+    }
+    function renderCartSide() {
+      const side = $("cartSide");
+      if (!side || window.innerWidth < 1024) return;
+      const piezas = cartItems.reduce((a, it) => a + it.qty, 0);
+      const total = cartItems.reduce((a, it) => a + it.price * it.qty, 0);
+      side.innerHTML = `<div class="cs-head"><strong>Pedido</strong><span class="label">${piezas} pzas · ${esc(S.tarifa)}</span></div>
+        ${cartItems.length ? `<div class="cs-list">${htmlFilasCarrito()}</div>` : `<div class="cs-empty">${ic("bag")}Toca una talla para empezar el pedido</div>`}
+        <div class="cs-total"><span>Total</span><b>${money(total)}</b></div>
+        <button type="button" class="btn btn-success btn-block" data-act="abrirCarrito" ${cartItems.length ? "" : "disabled"} style="height:54px">${ic("check")}Cobrar</button>
+        ${cartItems.length ? `<button type="button" class="btn btn-ghost btn-block btn-sm" data-act="vaciarCarrito" style="margin-top:8px">Vaciar</button>` : ""}`;
+    }
+
     function abrirCarrito() {
       if (!cartItems.length) { mostrarToast("El pedido está vacío", "info"); return; }
       vibrar(25);
@@ -2398,9 +2581,9 @@
       closeSheet("cartModal");
       renderActual();
       burst();
-      setTimeout(() => mostrarToast(`Venta de ${money(totalCobrar)} registrada`, "ok", { texto: "Deshacer", fn: () => deshacerVenta(venta.id, respaldoCarrito, respaldoNota) }), 650);
+      setTimeout(() => mostrarToast(`Venta de ${money(totalCobrar)} registrada`, "ok", { texto: "Deshacer", fn: () => deshacerVenta(venta.id, respaldoCarrito, respaldoNota, venta.payMethod) }), 650);
     }
-    function deshacerVenta(ventaId, carritoPrevio, notaPrevia) {
+    function deshacerVenta(ventaId, carritoPrevio, notaPrevia, pagoPrevio) {
       const ok = guardarCambios((st) => {
         const v = st.sales.find((s) => mismoId(s.id, ventaId));
         if (!v) return { ok: false, msg: "Esa venta ya no existe" };
@@ -2410,6 +2593,7 @@
       if (!ok) return;
       cartItems = carritoPrevio.map((c) => ({ ...c }));
       $("clientNoteInput").value = notaPrevia || "";
+      if (pagoPrevio) S.pago = pagoPrevio;
       guardarBorradorCarrito();
       actualizarCartBar();
       renderActual();
@@ -2444,7 +2628,7 @@
           <div class="dbox span2"><small>${esc(s.clientNote || "Mostrador")}</small><div style="margin-top:6px">${lineas}</div>
             ${num(s.discount) > 0 ? `<div class="ticket-line" style="color:var(--warn)"><span>Descuento</span><strong>-${money(s.discount)}</strong></div>` : ""}</div>
           <div class="dbox"><small>Total cobrado</small><b>${money(s.totalSold)}</b></div>
-          <div class="dbox" data-owner><small>Ganancia neta</small><b style="color:var(--ok)">+${money(s.profit, 2)}</b></div>
+          <div class="dbox" data-owner><small>Ganaste (precio − costo)</small><b style="color:var(--ok)">+${money(s.profit, 2)}</b></div>
         </div>`;
       openSheet("saleDetailModal");
     }
@@ -2810,6 +2994,13 @@
       const costVal = num(W.costo), mayVal = num(W.may), menVal = num(W.men), vipVal = num(W.vip);
       const sync = W.sync, quitada = W.quitada;
       const claveGrupo = modo === "editar" ? W.key : construirGroupKey(nombre, color, cat);
+      const claveNueva = construirGroupKey(nombre, color, cat);
+      if (modo === "editar" && claveNueva !== W.key && obtenerItemsDeGrupo(claveNueva).length) {
+        vibrar(60);
+        mostrarToast("Ya existe otro producto con ese nombre, color y categoría", "warn");
+        W.dir = -1; W.paso = 2; pintarWizard();
+        return;
+      }
       let fotoFinal = W.foto || "";
       if (!fotoFinal && !quitada) {
         const conFoto = products.find((p) => low(p.name) === low(nombre) && low(p.color) === low(color) && p.image) || obtenerItemsDeGrupo(claveGrupo).find((p) => p.image);
@@ -3461,6 +3652,7 @@
       abrirEmpleado: () => { vibrar(20); pintarEmpleado(); openSheet("empModal"); },
       empActivar: empActivar,
       empDesactivar: empDesactivar,
+      ayuda: (el) => abrirAyuda(el.dataset.k),
       abrirGuia: () => { vibrar(20); openSheet("guideModal"); },
       abrirTema: () => { vibrar(20); aplicarTemaVisual(); openSheet("themeModal"); },
       tema: (el) => seleccionarModoTema(el.dataset.modo),
